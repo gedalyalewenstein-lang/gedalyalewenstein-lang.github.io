@@ -1,0 +1,17 @@
+<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><title>רישום טסלה</title>
+<body style="font-family:sans-serif;max-width:480px;margin:40px auto;padding:16px">
+<h2>רישום דומיין אצל טסלה</h2>
+<p>הדבק את ה־Client Secret מהפורטל ולחץ רשום. הסוד נשלח רק לטסלה מהדפדפן שלך.</p>
+<input id="s" type="password" placeholder="Client Secret" style="width:100%;padding:12px">
+<button id="b" style="width:100%;padding:12px;margin-top:12px">רשום</button>
+<pre id="o" dir="ltr"></pre>
+<script>
+b.onclick=async()=>{o.textContent='...';
+try{
+let r=await fetch('https://fleet-auth.prd.vn.cloud.tesla.com/oauth2/v3/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({grant_type:'client_credentials',client_id:'b0d0fa5d-ae06-4d04-9430-523ac92d55ab',client_secret:s.value.trim(),scope:'openid vehicle_device_data vehicle_cmds vehicle_charging_cmds',audience:'https://fleet-api.prd.eu.vn.cloud.tesla.com'})});
+let j=await r.json(); if(!j.access_token){o.textContent='token error: '+JSON.stringify(j);return;}
+let r2=await fetch('https://fleet-api.prd.eu.vn.cloud.tesla.com/api/1/partner_accounts',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+j.access_token},body:JSON.stringify({domain:'gedalyalewenstein-lang.github.io'})});
+o.textContent='register '+r2.status+': '+(await r2.text());
+}catch(e){o.textContent='error: '+e;}
+};
+</script></body></html>

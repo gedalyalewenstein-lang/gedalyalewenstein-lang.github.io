@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tesla callback</title>
+<style>body{font-family:system-ui,sans-serif;margin:2rem;line-height:1.6}code{display:block;word-break:break-all;background:#f4f4f4;padding:1rem;border-radius:.5rem;direction:ltr;text-align:left}button{margin-top:1rem;padding:.5rem 1rem;font-size:1rem}</style>
+</head>
+<body>
+<h1>Tesla callback</h1>
+<p>הקוד שהתקבל (code):</p>
+<code id="code">לא נמצא פרמטר code בכתובת.</code>
+<button id="copy" type="button">העתקת הקוד</button>
+<p id="status"></p>
+<script>
+const code = new URLSearchParams(window.location.search).get('code');
+if (code) {
+  document.getElementById('code').textContent = code;
+}
+document.getElementById('copy').addEventListener('click', async () => {
+  if (!code) return;
+  try {
+    await navigator.clipboard.writeText(code);
+    document.getElementById('status').textContent = 'הקוד הועתק.';
+  } catch (e) {
+    document.getElementById('status').textContent = 'לא ניתן להעתיק אוטומטית; סמנו והעתיקו ידנית.';
+  }
+});
+</script>
+</body>
+</html>
